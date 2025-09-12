@@ -1,0 +1,26 @@
+[package]
+name = "caswny-todo-assess"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8.4"
+jsonwebtoken = "9.3.1"
+serde_json = "1.0.143"
+sqlx = { version = "0.8.6", features = [
+    "macros",
+    "tls-native-tls",
+    "sqlite",
+    "time",
+    "derive",
+    "migrate",
+    "uuid",
+    "chrono",
+    "json",
+    "runtime-tokio",
+    "runtime-async-std",
+    "postgres",
+    "rust_decimal",
+] }
+tokio = { version = "1.47.1", features = ["full"] }
+tower = "0.5.2"
