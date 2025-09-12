@@ -9,8 +9,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct JWTPayload {
-    user_id: i64,
-    name: String,
+    pub user_id: i64,
+    pub name: String,
 }
 
 pub type JWTToken = String;
