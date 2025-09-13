@@ -7,10 +7,12 @@ use jsonwebtoken::{
 };
 use serde::{Deserialize, Serialize};
 
+
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct JWTPayload {
-    pub user_id: i64,
-    pub name: String,
+    pub id: i64,
+    pub username: String,
+    pub exp: i64,
 }
 
 pub type JWTToken = String;
