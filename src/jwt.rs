@@ -32,7 +32,7 @@ pub fn create_jwt_token(claims: &JWTPayload) -> Result<JWTToken, Error> {
     Ok(token as JWTToken)
 }
 
-pub fn verify_jwt_token(token: &JWTToken) -> Result<JWTPayload, Error> {
+pub fn verify_jwt_token(token: &str) -> Result<JWTPayload, Error> {
     decode::<JWTPayload>(token, &VERYFYING_KEY, &Validation::new(Algorithm::HS512))
         .map(|data| data.claims)
 }
