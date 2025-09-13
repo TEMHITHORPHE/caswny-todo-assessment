@@ -13,5 +13,6 @@ CREATE TABLE todos (
     user_id INTEGER NOT NULL,
     title TEXT NOT NULL,
     done BOOLEAN NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
