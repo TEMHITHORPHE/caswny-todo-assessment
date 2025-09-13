@@ -1,3 +1,5 @@
+use time::{Duration, OffsetDateTime};
+
 pub mod hashing {
 
     use argon2::{
@@ -33,4 +35,25 @@ pub mod hashing {
         )
         .verify_password(password, &parsed_hash)
     }
+}
+
+#[inline]
+pub fn token_expiration_in_minutes(minutes: u16) -> i64 {
+    OffsetDateTime::now_utc()
+        .saturating_add(Duration::minutes(minutes.into()))
+        .unix_timestamp()
+}
+
+#[inline]
+pub fn token_expiration_in_hours(hours: u16) -> i64 {
+    OffsetDateTime::now_utc()
+        .saturating_add(Duration::hours(hours.into()))
+        .unix_timestamp()
+}
+
+#[inline]
+pub fn token_expiration_in_days(days: u16) -> i64 {
+    OffsetDateTime::now_utc()
+        .saturating_add(Duration::days(days.into()))
+        .unix_timestamp()
 }
