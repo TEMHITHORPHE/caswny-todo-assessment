@@ -6,6 +6,7 @@ use axum::{
 
 use crate::jwt::{JWTPayload, verify_jwt_token};
 
+#[derive(Clone)]
 pub struct ValidateAuthToken(JWTPayload);
 
 static BEARER_STRING: &str = "Bearer ";
