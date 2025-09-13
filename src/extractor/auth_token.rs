@@ -1,15 +1,13 @@
-
+use crate::jwt::{JWTPayload, verify_jwt_token};
 use axum::{
     extract::FromRequestParts,
-    http::{header::AUTHORIZATION, request::Parts, StatusCode},
+    http::{StatusCode, header::AUTHORIZATION, request::Parts},
 };
 
-use crate::jwt::{JWTPayload, verify_jwt_token};
-
-#[derive(Clone)]
-pub struct ValidateAuthToken(JWTPayload);
-
 static BEARER_STRING: &str = "Bearer ";
+
+#[derive(Clone, Debug)]
+pub struct ValidateAuthToken(pub JWTPayload);
 
 impl<S> FromRequestParts<S> for ValidateAuthToken
 where
@@ -25,14 +23,23 @@ where
 
         let token_str = header.to_str().map_err(|_| StatusCode::BAD_REQUEST)?;
 
+        // eprintln!("🚀 TOKEN: {}", token_str);
+
         if !token_str.starts_with(BEARER_STRING) {
             return Err(StatusCode::UNAUTHORIZED);
         }
 
+        // eprintln!("🚀 VALID-TOKEN: {}", token_str);
+
         // strip "Bearer " prefix
         let token = &token_str[BEARER_STRING.len()..];
 
-        let jwt = verify_jwt_token(token).map_err(|_| StatusCode::UNAUTHORIZED)?;
+        let jwt = verify_jwt_token(token).map_err(|e| {
+            eprintln!("🟥 TOKEN-VALIDATION-ERROR: {}", e);
+            StatusCode::UNAUTHORIZED
+        })?;
+
+        eprintln!("🟩 VERIFIED-TOKEN: {}", token_str);
 
         Ok(ValidateAuthToken(jwt))
     }
