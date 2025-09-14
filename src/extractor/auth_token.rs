@@ -39,7 +39,7 @@ where
             StatusCode::UNAUTHORIZED
         })?;
 
-        eprintln!("🟩 VERIFIED-TOKEN: {}", token_str);
+        eprintln!("🟩 VERIFIED-TOKEN:  user:{}", jwt.username);
 
         parts.extensions.insert(ValidateAuthToken(jwt.clone()));
 
