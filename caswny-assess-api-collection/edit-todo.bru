@@ -1,0 +1,29 @@
+meta {
+  name: edit-todo
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{API_BASE_URL}}/todo/:todo_id
+  body: json
+  auth: bearer
+}
+
+params:path {
+  todo_id: 1
+}
+
+auth:bearer {
+  token: {{TEMI_TOKEN}}
+}
+
+body:json {
+  {
+    "text": "Casweeny dey try abeg!"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

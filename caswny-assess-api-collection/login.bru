@@ -1,0 +1,22 @@
+meta {
+  name: login
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "Temi",
+    "password": "torpedo"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

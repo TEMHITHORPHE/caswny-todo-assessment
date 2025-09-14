@@ -1,0 +1,23 @@
+meta {
+  name: delete-todo
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{API_BASE_URL}}/todo/:todo_id
+  body: none
+  auth: bearer
+}
+
+params:path {
+  todo_id: 2
+}
+
+auth:bearer {
+  token: {{TEMI_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

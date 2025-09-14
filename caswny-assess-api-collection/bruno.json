@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Web3Bridge-Caswny-Assess",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

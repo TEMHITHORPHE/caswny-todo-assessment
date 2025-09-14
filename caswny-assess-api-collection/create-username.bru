@@ -1,0 +1,26 @@
+meta {
+  name: create-username
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/register
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJ1c2VyX2lkIjoxLCJuYW1lIjoiVGVtaSJ9.rFT0Z_PC5-jA2RffCerPVFzOmJ_MyfaYcNgTCf02NoqpbORRetORvxHREbB83GNDQWFEffTczFR3xs83_0cz_g
+}
+
+body:json {
+  {
+    "username":"temi",
+    "password":"torpedo"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

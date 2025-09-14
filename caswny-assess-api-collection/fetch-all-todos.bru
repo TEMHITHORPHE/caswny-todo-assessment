@@ -1,0 +1,19 @@
+meta {
+  name: fetch-all-todos
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{API_BASE_URL}}/todo
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{TEMI_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

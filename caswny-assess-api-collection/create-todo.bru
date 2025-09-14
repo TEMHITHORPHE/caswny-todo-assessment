@@ -1,0 +1,26 @@
+meta {
+  name: create-todo
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{API_BASE_URL}}/todo
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{TEMI_TOKEN}}
+}
+
+body:json {
+  {
+    "text": "Test Note 3",
+    "done": false
+  }
+}
+
+settings {
+  encodeUrl: true
+}
