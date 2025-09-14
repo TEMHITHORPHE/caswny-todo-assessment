@@ -41,6 +41,8 @@ where
 
         eprintln!("🟩 VERIFIED-TOKEN: {}", token_str);
 
+        parts.extensions.insert(ValidateAuthToken(jwt.clone()));
+
         Ok(ValidateAuthToken(jwt))
     }
 }
