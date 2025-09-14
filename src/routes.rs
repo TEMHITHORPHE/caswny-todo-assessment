@@ -14,25 +14,25 @@ use crate::handlers::{
 };
 
 pub fn setup_routes(state: Arc<AppState>) -> Router {
-    let routes = Router::new()
+    let public_routes = Router::new()
+        .route("/healthcheck", get(health_check))
+        .route("/register", post(create_user))
+        .route("/login", post(login));
+
+    let protected_routes = Router::new()
         .nest(
             "/api/v1",
             Router::new()
+                .route("/todo", get(get_all_todo).post(create_todo))
                 .route(
-                    "/todo",
-                    get(get_all_todo)
-                        .post(create_todo)
-                        .patch(update_todo)
-                        .delete(delete_todo),
-                )
-                .route("/todo/{todo_id}", get(read_todo)),
+                    "/todo/{todo_id}",
+                    get(read_todo).patch(update_todo).delete(delete_todo),
+                ),
         )
-        .route_layer(from_extractor::<ValidateAuthToken>())
-        .route("/login", post(login))
-        .route("/register", post(create_user))
-        .with_state(state)
-        .route("/healthcheck", get(health_check));
+        .route_layer(from_extractor::<ValidateAuthToken>());
 
-    // Router::new().nest("/api/v1", routes)
-    routes
+    Router::new()
+        .merge(public_routes)
+        .merge(protected_routes)
+        .with_state(state)
 }
