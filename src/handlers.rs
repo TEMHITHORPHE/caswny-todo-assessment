@@ -53,6 +53,12 @@ pub async fn create_user(
         .map_err(|err| {
             eprintln!("[🟥 DB-ERROR]: {:?}", err);
             // TODO: return error specific responses
+            if err.to_string().to_lowercase().contains("unique constraint") {
+                return (
+                    StatusCode::BAD_REQUEST,
+                    Json(json!({ "error": "user already exists" })),
+                );
+            }
             (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 Json(json!({ "error": "User could not be created" })),
